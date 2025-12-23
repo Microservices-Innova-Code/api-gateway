@@ -4,20 +4,33 @@ import { UpdateProductDto } from './dto/update-product.dto';
 
 @Injectable()
 export class ProductsService {
+
+    private products = [
+        { id: 1, name: 'Producto 1', description: 'Descripción del producto 1', price: 100 },
+        { id: 2, name: 'Producto 2', description: 'Descripción del producto 2', price: 200 },
+        { id: 3, name: 'Producto 3', description: 'Descripción del producto 3', price: 300 },
+    ];
+
     create(createProductDto: CreateProductDto) {
-        return 'This action adds a new product';
+
+        this.products.push({
+            id: this.products.length + 1,
+            ...createProductDto,
+
+            // name: createProductDto.name,
+            // price: createProductDto.price,
+            // description: createProductDto.description,
+        })
+
+        return {
+            message: 'Producto creado exitosamente',
+        }
     }
 
     findAll() {
 
-        const products = [
-            { id: 1, name: 'Producto 1', description: 'Descripción del producto 1', price: 100 },
-            { id: 2, name: 'Producto 2', description: 'Descripción del producto 2', price: 200 },
-            { id: 3, name: 'Producto 3', description: 'Descripción del producto 3', price: 300 },
-        ];
-
         return {
-            products,
+            products: this.products,
         };
     }
 
@@ -30,6 +43,11 @@ export class ProductsService {
     }
 
     remove(id: number) {
-        return `This action removes a #${id} product`;
+        const updatedProducts = this.products.filter(product => product.id !== id);
+        this.products = updatedProducts;
+        
+        return {
+            message: `Producto con id ${id} eliminado exitosamente`,
+        }
     }
 }
