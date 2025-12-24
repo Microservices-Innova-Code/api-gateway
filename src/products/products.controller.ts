@@ -12,12 +12,12 @@ export class ProductsController {
 
     @Post()
     create(@Body() createProductDto: CreateProductDto) {
-        return this.natsClient.send('createProduct', createProductDto);
+        return this.natsClient.send('products.create', createProductDto);
     }
 
     @Get()
     findAll() {
-        return this.natsClient.send('findAllProducts', {});
+        return this.natsClient.send('products.findAll', {});
     }
 
     @Get(':id')
@@ -26,6 +26,7 @@ export class ProductsController {
 
     @Patch(':id')
     update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
+        return this.natsClient.send('products.update', { id, updateProductDto });
     }
 
     @Delete(':id')
