@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
-import { NATS_SERVICE } from 'src/config';
+import { envs, NATS_SERVICE } from 'src/config';
 
 @Module({
     imports: [
@@ -9,7 +9,7 @@ import { NATS_SERVICE } from 'src/config';
                 name: NATS_SERVICE,
                 transport: Transport.NATS,
                 options: {
-                    servers: 'nats://localhost:4222',
+                    servers: envs.natsServer,
                     name: 'API_GATEWAY',
                 }
             }
@@ -21,7 +21,7 @@ import { NATS_SERVICE } from 'src/config';
                 name: NATS_SERVICE,
                 transport: Transport.NATS,
                 options: {
-                    servers: 'nats://localhost:4222',
+                    servers: envs.natsServer,
                     name: 'API_GATEWAY',
                 }
             }

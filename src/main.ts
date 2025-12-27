@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { RpcExceptionFilter } from './common/exceptions/rpc-exception.filter';
+import { envs } from './config';
 
 async function bootstrap() {
 
@@ -23,9 +24,9 @@ async function bootstrap() {
         })
     );
 
-    await app.listen(process.env.PORT ?? 3000);
+    await app.listen(envs.port);
 
-    logger.log(`API Gateway is running on port ${process.env.PORT ?? 3000}`);
+    logger.log(`API Gateway is running on port ${envs.port}`);
 
 }
 bootstrap();
