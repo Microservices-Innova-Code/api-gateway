@@ -2,7 +2,8 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, Inject } from '@nest
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { NATS_SERVICE } from 'src/config';
-import { ClientProxy } from '@nestjs/microservices';
+import { ClientProxy, RpcException } from '@nestjs/microservices';
+import { catchError } from 'rxjs';
 
 @Controller('products')
 export class ProductsController {
@@ -12,7 +13,12 @@ export class ProductsController {
 
     @Post()
     create(@Body() createProductDto: CreateProductDto) {
-        return this.natsClient.send('products.create', createProductDto);
+        return this.natsClient.send('products.create', createProductDto)
+            .pipe(
+                catchError(error => {
+                    throw new RpcException(error);
+                })
+            );
     }
 
     @Get()
@@ -22,6 +28,7 @@ export class ProductsController {
 
     @Get(':id')
     findOne(@Param('id') id: string) {
+        return this.natsClient.send('products.findOne', id);
     }
 
     @Patch(':id')
