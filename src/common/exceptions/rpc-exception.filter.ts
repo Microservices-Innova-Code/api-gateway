@@ -26,6 +26,7 @@ export class RpcExceptionFilter implements ExceptionFilter {
             })
         }
 
+        console.log(rpcError);
 
         return response.status(500).json({
             statusCode: 500,
