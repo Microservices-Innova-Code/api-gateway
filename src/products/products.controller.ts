@@ -6,7 +6,6 @@ import { ClientProxy, RpcException } from '@nestjs/microservices';
 import { catchError } from 'rxjs';
 import { AuthGuard } from 'src/auth/guards/auth.guard';
 
-@UseGuards(AuthGuard)
 @Controller('products')
 export class ProductsController {
     constructor(
@@ -14,6 +13,7 @@ export class ProductsController {
     ) { }
 
     @Post()
+    @UseGuards(AuthGuard)
     create(@Body() createProductDto: CreateProductDto) {
         return this.natsClient.send('products.create', createProductDto)
             .pipe(
@@ -34,11 +34,9 @@ export class ProductsController {
     }
 
     @Patch(':id')
+    @UseGuards(AuthGuard)
     update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
         return this.natsClient.send('products.update', { id, updateProductDto });
     }
 
-    @Delete(':id')
-    remove(@Param('id') id: string) {
-    }
 }
