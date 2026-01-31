@@ -1,16 +1,15 @@
 # ========== DEPENDENCIES ==========
-FROM node:21-alpine3.19 as deps
+FROM node:20-alpine AS deps
 
 WORKDIR /usr/src/app
 
-COPY package.json ./
-COPY package-lock.json ./
+COPY package.json package-lock.json ./
 
-RUN npm install
+RUN npm ci
 
 
 # ========== BUILDER ==========
-FROM node:21-alpine3.19 as build
+FROM node:20-alpine AS build
 
 WORKDIR /usr/src/app
 
@@ -18,13 +17,15 @@ COPY --from=deps /usr/src/app/node_modules ./node_modules
 COPY . .
 
 RUN npm run build
+RUN npm ci --omit=dev && npm cache clean --force
 
-RUN npm ci -f --only=production && npm cache clean --force
 
 # ========== PROD IMAGE ==========
-FROM node:21-alpine3.19 as prod
+FROM node:20-alpine AS prod
 
 WORKDIR /usr/src/app
+
+RUN apk upgrade --no-cache
 
 COPY --from=build /usr/src/app/node_modules ./node_modules
 COPY --from=build /usr/src/app/dist ./dist
